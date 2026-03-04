@@ -1,0 +1,48 @@
+sequenceDiagram
+    autonumber
+    actor Org as Organisateur
+    participant FE as Frontend (Flutter)
+    participant API as Backend (Express)
+    participant DB as MongoDB
+    
+    opt Création du Tournoi
+        Org->>FE: Remplit formulaire (Nom, Sport, Format: Poules+KO)
+        FE->>API: POST /api/tournaments
+        API->>API: Valider données (Dates, Règles)
+        API->>DB: Insert Tournament (Status: DRAFT)
+        DB-->>API: Tournament Created
+        API-->>FE: 201 Created
+        FE-->>Org: Affiche "Tournoi créé"
+    end
+
+    opt Ouverture Inscriptions
+        Org->>FE: Clique "Ouvrir Inscriptions"
+        FE->>API: PATCH /api/tournaments/:id/status
+        API->>DB: Update Status -> REGISTRATION_OPEN
+        DB-->>API: Success
+        API-->>FE: 200 OK
+    end
+
+    loop Inscription Équipes
+        Note over Org, DB: Les équipes s'inscrivent (Processus séparé)
+    end
+
+    opt Génération du Format (Poules + Arbre)
+        Org->>FE: Clique "Générer Rencontres"
+        FE->>API: POST /api/tournaments/:id/generate
+        
+        rect rgb(240, 248, 255)
+            Note right of API: Logique de Génération
+            API->>DB: Fetch Registered Teams (Status: APPROVED)
+            DB-->>API: List[Teams]
+            API->>API: Vérifier nombre équipes (min/max)
+            API->>API: Répartir en Groupes (A, B, C...)
+            API->>API: Générer Matchs de Poules (Round Robin)
+            API->>API: Initialiser Arbre Final (Vide)
+        end
+        
+        API->>DB: Update Tournament (Groups, Matches, Status: IN_PROGRESS)
+        DB-->>API: Success
+        API-->>FE: 200 OK
+        FE-->>Org: Affiche Tableau de Bord Tournoi
+    end

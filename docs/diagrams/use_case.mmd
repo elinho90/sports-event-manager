@@ -1,0 +1,42 @@
+usecaseDiagram
+    actor P as Participant
+    actor O as Organisateur
+    actor A as Admin
+
+    usecase "S'inscrire / Se connecter" as UC1
+    usecase "Gérer son profil" as UC2
+    usecase "Créer une équipe" as UC3
+    usecase "Rejoindre une équipe" as UC4
+    usecase "Gérer les membres" as UC5
+    usecase "Consulter les tournois" as UC6
+    usecase "S'inscrire à un tournoi" as UC7
+    usecase "Créer un tournoi" as UC8
+    usecase "Configurer format/règles" as UC9
+    usecase "Gérer les inscriptions" as UC10
+    usecase "Générer les matchs/poules" as UC11
+    usecase "Saisir les scores (Live)" as UC12
+    usecase "Valider les résultats" as UC13
+
+    P --> UC1
+    P --> UC2
+    P --> UC3
+    P --> UC4
+    P --> UC5
+    P --> UC6
+    P --> UC7
+
+    O --> UC1
+    O --> UC6
+    O --> UC8
+    O --> UC9
+    O --> UC10
+    O --> UC11
+    O --> UC12
+    O --> UC13
+    
+    A --> UC1
+    A --> UC6
+    
+    UC3 .> UC5 : include
+    UC8 .> UC9 : include
+    UC11 .> UC10 : dependency

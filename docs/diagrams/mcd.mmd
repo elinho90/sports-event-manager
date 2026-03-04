@@ -1,0 +1,67 @@
+erDiagram
+    USER ||--o{ TEAM_MEMBERSHIP : "belongs to"
+    USER ||--o{ TOURNAMENT : "organizes"
+    
+    TEAM ||--o{ TEAM_MEMBERSHIP : "has members"
+    TEAM ||--o{ TOURNAMENT_REGISTRATION : "registers for"
+    
+    TOURNAMENT ||--o{ TOURNAMENT_REGISTRATION : "receives"
+    TOURNAMENT ||--o{ GROUP : "contains"
+    TOURNAMENT ||--o{ MATCH : "contains"
+    
+    GROUP ||--o{ MATCH : "schedules"
+    
+    MATCH }|--|{ TEAM : "involves"
+
+    USER {
+        ObjectId _id
+        string email
+        string passwordHash
+        string role "ADMIN, ORGA, PARTICIPANT"
+        string firstName
+        string lastName
+    }
+
+    TEAM {
+        ObjectId _id
+        string name
+        string logo
+    }
+
+    TEAM_MEMBERSHIP {
+        ObjectId userId
+        ObjectId teamId
+        string role "CAPTAIN, PLAYER"
+    }
+
+    TOURNAMENT {
+        ObjectId _id
+        string name
+        string sport
+        string format "ELIMINATION, GROUPS, LEAGUE"
+        date startDate
+        date endDate
+        string status
+        ObjectId organizerId
+    }
+
+    TOURNAMENT_REGISTRATION {
+        ObjectId tournamentId
+        ObjectId teamId
+        date registeredAt
+        string status "PENDING, APPROVED"
+    }
+
+    MATCH {
+        ObjectId _id
+        string round
+        int scoreA
+        int scoreB
+        string status "SCHEDULED, LIVE, FINISHED"
+        ObjectId winnerId
+    }
+
+    GROUP {
+        string name
+        List teamIds
+    }

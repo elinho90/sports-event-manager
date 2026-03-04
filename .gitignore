@@ -1,0 +1,27 @@
+node_modules/
+.DS_Store
+*.log
+.env
+
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Java
+target/
+*.class
+
+# Misc
+*.tmp
+*.bak
+temp_*/
+
+~$*
